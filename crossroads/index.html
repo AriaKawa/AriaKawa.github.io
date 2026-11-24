@@ -48,5 +48,44 @@
     </div>
   </div>
   <div id="app"></div>
+  <style>
+    .crossroads-privacy-link, .crossroads-offer-note {
+      margin: .65rem 0 0;
+      text-align: center;
+      color: inherit;
+      font-size: .9rem;
+    }
+    .crossroads-privacy-link a { color: inherit; text-decoration: underline; }
+    .crossroads-offer-note { margin: 0; }
+  </style>
+  <script>
+    (() => {
+      const app = document.getElementById("app");
+      function updateDisclosures() {
+        const titleActions = app.querySelector(".title-sheet .actions");
+        if (document.body.dataset.screen === "title" && titleActions &&
+            !titleActions.parentElement.querySelector(".crossroads-privacy-link")) {
+          const row = document.createElement("p");
+          row.className = "crossroads-privacy-link";
+          const link = document.createElement("a");
+          link.href = "./privacy/";
+          link.textContent = "Privacy and support";
+          row.append(link);
+          titleActions.after(row);
+        }
+
+        const shop = app.querySelector(".market-shop");
+        const heading = shop?.querySelector(".shop-heading");
+        if (heading && !shop.querySelector(".crossroads-offer-note")) {
+          const note = document.createElement("p");
+          note.className = "crossroads-offer-note";
+          note.textContent = "Planned U.S. paid styles: $4.99 USD plus applicable tax per style. Checkout is unavailable.";
+          heading.after(note);
+        }
+      }
+      new MutationObserver(updateDisclosures).observe(app, { childList: true, subtree: true });
+      updateDisclosures();
+    })();
+  </script>
 </body>
 </html>
